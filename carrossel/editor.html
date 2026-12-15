@@ -428,6 +428,13 @@ function render(s,cv){
 let uid=1;
 const mk=o=>{const L=LAY[o.lay];return Object.assign({id:'s'+(uid++),lay:'cartaz',txt:'',bg:L.bg,font:L.font,pos:L.pos,size:1,seed:Math.random()*1e9|0,trat:'cor',fx:.5,fy:.4,esc:.15,tinta:'auto',ac:'vermelho'},o)};
 const RECIPES={
+  'luta · todo treino tira':{leg:'sem atalho.',s:[
+    {lay:'cartaz',txt:'todo treino\ntira alguma coisa\nde mim.',pos:'base',seed:27},
+    {lay:'poema',txt:'o fôlego,\na pressa,\no ego,\na certeza de que\neu já sabia lutar.',seed:12},
+    {lay:'contraste',txt:'tem semana que parece\nque eu não saio do lugar.\n\nmesmo erro,\nmesma _posição_.\n\ne a mesma volta pra casa.',seed:23},
+    {lay:'sussurro',txt:'*e voltei.*',ac:'amarelo',seed:3},
+    {lay:'bloco',bg:'foto',esc:.45,txt:'um dia entra alguém novo no tatame e tu vê, do outro lado, quem tu era.',pos:'base',seed:14},
+    {lay:'cartaz',txt:'todo treino\ntira alguma coisa.\n\ne deixa _outra._',pos:'espalhar',seed:31}]},
   'a · faixa (lifestyle)':{leg:'sem atalho.',s:[
     {lay:'cartaz',txt:'faixa\nnão muda\n\nem um mês.',pos:'espalhar',seed:11},
     {lay:'bloco',txt:'ninguém vê os dias que tu apanhou, foi pra casa calado e voltou na terça.',seed:5},
