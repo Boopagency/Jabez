@@ -154,7 +154,7 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
       <ol>
         <li><b>consolo condicional</b> — "se o mês bom passa / o mês ruim também"</li>
         <li><b>confissão → regra</b> — "eu perdi cliente toda vez que vendi com pressa."</li>
-        <li><b>troca de uma palavra</b> — "apanhei no tatame toda vez que lutei com medo." / "perdi venda toda vez que liguei com medo."</li>
+        <li><b>troca de uma palavra</b> — "apanhei no sparring toda vez que entrei com medo." / "perdi venda toda vez que liguei com medo."</li>
         <li><b>paradoxo</b> — "trabalhar com raiva nunca fez o mês fechar mais rápido."</li>
         <li><b>não é x, é y</b> — "o cliente não compra post / compra confiança."</li>
         <li><b>refrão</b> — a frase do slide 1 volta no último.</li>
@@ -166,7 +166,7 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
       <h3>voz do jabez</h3>
       <ul>
         <li>"tu" na frase universal, sem conjugação formal: "tu voltou". não mistura com "você" no mesmo carrossel.</li>
-        <li>palavra concreta: tatame, faixa, frio de curitiba, café, notebook, boleto, proposta, culto.</li>
+        <li>palavra concreta: luva, bandagem, sparring, frio de curitiba, café, notebook, boleto, proposta, culto.</li>
         <li>fé entra como repertório: versículo curto, citado e assinado.</li>
         <li>legenda seca, 1 a 5 palavras, bordão repetido: <code>boop do zero.</code> <code>sem atalho.</code> <code>cautelosamente construindo.</code> <code>café amargo de hoje.</code></li>
         <li>cta só no post de negócio, e seco: <code>comenta diagnóstico.</code></li>
@@ -429,18 +429,19 @@ let uid=1;
 const mk=o=>{const L=LAY[o.lay];return Object.assign({id:'s'+(uid++),lay:'cartaz',txt:'',bg:L.bg,font:L.font,pos:L.pos,size:1,seed:Math.random()*1e9|0,trat:'cor',fx:.5,fy:.4,esc:.15,tinta:'auto',ac:'vermelho'},o)};
 const RECIPES={
   'luta · todo treino tira':{leg:'sem atalho.',s:[
-    {lay:'cartaz',txt:'todo treino\ntira alguma coisa\nde mim.',pos:'base',seed:27},
+    {lay:'cartaz',bg:'foto',trat:'pb',esc:.25,fx:.6,fy:.1,txt:'todo treino\ntira alguma coisa\nde mim.',pos:'topo',seed:27},
     {lay:'poema',txt:'o fôlego,\na pressa,\no ego,\na certeza de que\neu já sabia lutar.',seed:12},
-    {lay:'contraste',txt:'tem semana que parece\nque eu não saio do lugar.\n\nmesmo erro,\nmesma _posição_.\n\ne a mesma volta pra casa.',seed:23},
+    {lay:'contraste',txt:'tem semana que parece\nque eu não saio do lugar.\n\nmesmo erro,\nmesma _guarda_ caindo.\n\ne a mesma volta pra casa.',seed:23},
+    {lay:'bloco',bg:'foto',esc:.5,fy:.55,txt:'tem treino que a vitória é só não sair antes do último round.',pos:'base',seed:14},
     {lay:'sussurro',txt:'*e voltei.*',ac:'amarelo',seed:3},
-    {lay:'bloco',bg:'foto',esc:.45,txt:'um dia entra alguém novo no tatame e tu vê, do outro lado, quem tu era.',pos:'base',seed:14},
-    {lay:'cartaz',txt:'todo treino\ntira alguma coisa.\n\ne deixa _outra._',pos:'espalhar',seed:31}]},
-  'a · faixa (lifestyle)':{leg:'sem atalho.',s:[
-    {lay:'cartaz',txt:'faixa\nnão muda\n\nem um mês.',pos:'espalhar',seed:11},
+    {lay:'bloco',bg:'papel',txt:'um dia a luta chega. e tu percebe que ela começou meses antes, num treino que ninguém viu.',pos:'meio',seed:127540292},
+    {lay:'cartaz',bg:'foto',esc:.45,fy:.3,txt:'todo treino\ntira alguma coisa.\n\ne deixa _outra._',pos:'base',seed:31}]},
+  'a · canela (lifestyle)':{leg:'sem atalho.',s:[
+    {lay:'cartaz',txt:'canela\nnão endurece\n\nem um mês.',pos:'espalhar',seed:11},
     {lay:'bloco',txt:'ninguém vê os dias que tu apanhou, foi pra casa calado e voltou na terça.',seed:5},
     {lay:'sussurro',txt:'*eu voltei.*',ac:'amarelo',seed:3},
-    {lay:'contraste',txt:'o tatame não lembra\ndo teu talento.\n\nlembra\nse tu _voltou_.\n\nsó isso.',seed:8},
-    {lay:'cartaz',txt:'faixa não muda\nem um mês.',font:'sans',pos:'meio',seed:21}]},
+    {lay:'contraste',txt:'o saco não lembra\ndo teu talento.\n\nlembra\nse tu _voltou_.\n\nsó isso.',seed:8},
+    {lay:'cartaz',txt:'canela não endurece\nem um mês.',font:'sans',pos:'meio',seed:21}]},
   'b · boop do zero (negócio)':{leg:'boop do zero.',s:[
     {lay:'recorte',bg:'papel',txt:'aqui a boop\n\nera um notebook\ne uma ideia.',seed:4},
     {lay:'cartaz',txt:'empresa\nnão nasce\npronta.',pos:'topo',seed:9},
@@ -465,7 +466,7 @@ const RECIPES={
     {lay:'cartaz',txt:'curitiba às 6h\né um teste\nde caráter.',font:'sans',pos:'topo',seed:5},
     {lay:'escada',txt:'o despertador\ntocou.\neu\nnegociei.',seed:13},
     {lay:'contraste',bg:'creme',txt:'disciplina não é\nter vontade.\n\né não abrir a\n_negociação_.\n\ne não fazer uma ~reunião~ assembleia\ncom o cobertor.',seed:9},
-    {lay:'diptico',txt:'café de dia\ntatame de noite',seed:6},
+    {lay:'diptico',txt:'café de dia\nluva de noite',seed:6},
     {lay:'sussurro',txt:'pressão.',seed:2}]},
   'em branco':{leg:'',s:[{lay:'cartaz',txt:''}]}
 };

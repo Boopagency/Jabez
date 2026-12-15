@@ -34,7 +34,7 @@ Todos os 5 carrosséis de referência seguem o mesmo arco, com 3 a 8 slides:
 
 ```
 ABRE      afirmação forte ou memória com foto          ("aqui eu só queria aprender.")
-VARIA     a mesma ideia em outro lugar da vida         (jiu-jitsu → vestibular)
+VARIA     a mesma ideia em outro lugar da vida         (muay thai → vestibular)
 RESPIRA   slide quase vazio, frase mínima               ("fez sentido?")
 VIRA      a regra, o paradoxo ou a ironia               ("se motive pelo acerto…")
 FECHA     refrão ou frase-síntese, maior e mais forte   ("sem medo de errar questão, de parecer burro.")
@@ -110,7 +110,7 @@ Cada slide parece diferente do anterior, mas o feed inteiro parece da mesma pess
 
 - Minúsculo sempre. Ponto final só quando quer peso.
 - "tu" na frase universal, como no briefing ("ninguém vê os dias que tu não desistiu"). Sem conjugação formal: "tu voltou", não "tu voltaste". Não misturar com "você" no mesmo carrossel.
-- Palavra concreta da tua vida: tatame, faixa, supino, frio de Curitiba, café, notebook, cliente, boleto, proposta, culto. Abstrato só no fecho.
+- Palavra concreta da tua vida: luva, bandagem, sparring, supino, frio de Curitiba, café, notebook, cliente, boleto, proposta, culto. Abstrato só no fecho.
 - Gíria leve, ironia curta. Nunca palavrão no slide.
 - Fé entra como repertório, igual a Clarice entra no Davi: versículo curto, citado, assinado.
 
@@ -121,7 +121,7 @@ Cada slide parece diferente do anterior, mas o feed inteiro parece da mesma pess
 2. **Confissão → regra** — eu [errei/vivi], então [regra].
    → "eu perdi cliente toda vez que vendi com pressa." → "vende com calma. quem tem pressa é o cliente."
 3. **Troca de uma palavra** — mesma frase em dois slides, uma palavra muda.
-   → "eu apanhei no tatame toda vez que lutei com medo." / "eu perdi venda toda vez que liguei com medo."
+   → "eu apanhei no sparring toda vez que entrei com medo." / "eu perdi venda toda vez que liguei com medo."
 4. **Paradoxo** — X nunca tornou Y mais fácil.
    → "trabalhar com raiva nunca fez o mês fechar mais rápido."
 5. **Não é X, é Y** — o cliente não compra post / compra confiança.
@@ -152,12 +152,12 @@ CTA só no carrossel de negócio, e seco: `comenta diagnóstico.`
 
 Os textos abaixo são ponto de partida. Troca pelo que tu viveu de verdade antes de postar.
 
-**A · faixa** (lifestyle / luta) — legenda: `sem atalho.`
-1. cartaz, foto do treino — "faixa / não muda // em um mês."
+**A · canela** (lifestyle / luta) — legenda: `sem atalho.`
+1. cartaz, foto do treino — "canela / não endurece // em um mês."
 2. bloco, preto — "ninguém vê os dias que tu apanhou, foi pra casa calado e voltou na terça."
 3. sussurro, preto, amarelo — "eu voltei."
-4. contraste, papel — "o tatame não lembra / do teu talento. // lembra / se tu _voltou_. // só isso."
-5. cartaz, foto — "faixa não muda / em um mês." (refrão)
+4. contraste, papel — "o saco não lembra / do teu talento. // lembra / se tu _voltou_. // só isso."
+5. cartaz, foto — "canela não endurece / em um mês." (refrão)
 
 **B · boop do zero** (negócio) — legenda: `boop do zero.`
 1. recorte, papel, foto antiga — "aqui a boop // era um notebook / e uma ideia."
@@ -186,8 +186,17 @@ Os textos abaixo são ponto de partida. Troca pelo que tu viveu de verdade antes
 1. cartaz, foto da rua — "curitiba às 6h / é um teste / de caráter."
 2. escada, papel — "o despertador / tocou. / eu / negociei."
 3. contraste, creme — "disciplina não é / ter vontade. // é não abrir a / _negociação_. // e não fazer uma ~reunião~ assembleia / com o cobertor."
-4. díptico, treino + café — "café de dia / tatame de noite"
+4. díptico, treino + café — "café de dia / luva de noite"
 5. sussurro — "pressão."
+
+**F · todo treino tira** (luta: muay thai e boxe) — legenda: `sem atalho.`
+1. cartaz, foto p&b do perfil na grade, texto no topo — "todo treino / tira alguma coisa / de mim."
+2. poema — "o fôlego, / a pressa, / o ego, / a certeza de que / eu já sabia lutar."
+3. contraste — "tem semana que parece / que eu não saio do lugar. // mesmo erro, / mesma _guarda_ caindo. // e a mesma volta pra casa."
+4. bloco, foto do treino agachado sem fôlego — "tem treino que a vitória é só não sair antes do último round."
+5. sussurro, amarelo — "e voltei."
+6. bloco, papel — "um dia a luta chega. e tu percebe que ela começou meses antes, num treino que ninguém viu."
+7. cartaz, foto da vitória (braços pra cima) — "todo treino / tira alguma coisa. // e deixa _outra._" (refrão)
 
 ---
 
