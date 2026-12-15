@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de carrossel</title>
+<meta name="claude:search" content="Editor e design system de carrossel para Instagram em estilo editorial: frases curtas em minúsculas sobre foto real ou fundo chapado, onze layouts com variação controlada e exportação em PNG 1080 por 1350. Inclui guia de escrita, regras de sequência, paleta, tipografia e receitas de carrossel prontas para trocar texto e foto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f0ec,#0d0d0d);--ink:light-dark(#111,#eee);--mute:light-dark(#5c5c58,#a3a3a0);--line:light-dark(#d6d5cf,#2a2a2a);--card:light-dark(#fff,#171717);--ac:#e5110e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,48px);margin:0 0 18px}
+h3{font-size:26px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+header{padding:28px 20px 8px;max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+header p{color:var(--mute);margin:0}
+main{max-width:1280px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{order:-1}}
+#panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+label,.lab{font-size:13px;color:var(--mute);display:block;margin-bottom:5px}
+select,textarea,input[type=file]{width:100%;font:16px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:150px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:14px Archivo,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sw{width:40px;height:40px;border-radius:50%;padding:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:13px;color:var(--mute);line-height:1.45;margin:6px 0 0}
+#stage{display:grid;gap:14px;position:sticky;top:12px}
+@media(max-width:860px){#stage{position:static}}
+#big{width:100%;max-width:560px;height:auto;display:block;margin:auto;border-radius:4px;box-shadow:0 1px 0 var(--line),0 20px 50px -30px #0008;background:#222}
+#strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+#strip figure{margin:0;flex:none;scroll-snap-align:start;text-align:center;cursor:pointer}
+#strip canvas{width:92px;height:auto;display:block;border-radius:3px;outline:2px solid transparent;outline-offset:2px}
+#strip figure[aria-current=true] canvas{outline-color:var(--ink)}
+#strip figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+#warn{font-size:13px;color:var(--ac);min-height:1em;margin:0}
+#cap{font-family:"Instrument Serif",serif;font-size:24px;margin:0;text-align:center}
+section{max-width:1280px;margin:auto;padding:48px 20px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.grid canvas{width:100%;height:auto;display:block;border-radius:3px;margin-bottom:10px}
+.grid p{font-size:15px;color:var(--mute);margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+ol li,ul li{margin-bottom:6px}
+code{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.swatches{display:flex;flex-wrap:wrap;gap:14px}
+.swatches div{width:120px;font-size:13px}
+.swatches i{display:block;height:64px;border-radius:6px;border:1px solid var(--line);margin-bottom:6px}
+.quote{font-family:"Instrument Serif",serif;font-size:26px;line-height:1.15;margin:4px 0}
+#dlg{position:fixed;inset:0;background:#000d;display:none;overflow:auto;padding:20px;z-index:9;color:#fff}
+#dlg.on{display:block}
+#dlg img{width:min(420px,100%);display:block;margin:0 auto 14px}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>carrossel, do jeito jabez</h1></div>
+  <p>11 layouts · 2 fontes · 1 acento por slide · PNG 1080×1350</p>
+</header>
+
+<main>
+  <div id="panel">
+    <div>
+      <label for="recipe">começar de uma receita</label>
+      <div class="row"><select id="recipe" style="flex:1"></select><button class="btn" id="load">carregar</button></div>
+    </div>
+    <div>
+      <label for="lay">layout deste slide</label>
+      <select id="lay"></select>
+      <p class="hint" id="layhint"></p>
+    </div>
+    <div>
+      <label for="txt">texto</label>
+      <textarea id="txt" spellcheck="false"></textarea>
+      <p class="hint">quebra de linha = quebra no slide · linha vazia = novo bloco · <code>*cor*</code> <code>_itálico_</code> <code>~riscado~</code> · dois espaços = vão maior</p>
+    </div>
+    <div><span class="lab">fundo</span><div class="seg" id="bg"></div></div>
+    <div class="two">
+      <div><label for="f1">foto</label><input type="file" id="f1" accept="image/*"></div>
+      <div><label for="f2">foto 2 (díptico)</label><input type="file" id="f2" accept="image/*"></div>
+    </div>
+    <p class="hint" style="margin-top:-6px">as fotos ficam só nesta aba: o texto e os ajustes são salvos, as fotos tu sobe de novo se recarregar.</p>
+    <div><span class="lab">tratamento da foto</span><div class="seg" id="trat"></div></div>
+    <div class="two">
+      <div><label for="fx">enquadre ↔</label><input type="range" id="fx" min="0" max="1" step=".01"></div>
+      <div><label for="fy">enquadre ↕</label><input type="range" id="fy" min="0" max="1" step=".01"></div>
+    </div>
+    <div><label for="esc">escurecer foto</label><input type="range" id="esc" min="0" max=".7" step=".01"></div>
+    <div><span class="lab">fonte</span><div class="seg" id="font"></div></div>
+    <div><span class="lab">posição</span><div class="seg" id="pos"></div></div>
+    <div><label for="size">tamanho (passa de 1,2 e sangra pra fora)</label><input type="range" id="size" min=".6" max="1.6" step=".02"></div>
+    <div><span class="lab">tinta</span><div class="seg" id="tinta"></div></div>
+    <div><span class="lab">acento</span><div class="row" id="ac"></div></div>
+    <div class="row">
+      <button class="btn main" id="roll">sortear variação</button>
+      <button class="btn" id="dup">duplicar</button>
+      <button class="btn" id="left">←</button>
+      <button class="btn" id="right">→</button>
+      <button class="btn" id="del">apagar</button>
+    </div>
+    <div>
+      <label for="legenda">legenda do post</label>
+      <textarea id="legenda" style="min-height:56px" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div id="stage">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" id="fmt"></div>
+      <div class="row"><button class="btn" id="add">+ slide</button><button class="btn" id="dl1">baixar este</button><button class="btn main" id="dlall">baixar todos</button></div>
+    </div>
+    <div id="strip"></div>
+    <canvas id="big" width="1080" height="1350"></canvas>
+    <p id="cap"></p>
+    <p id="warn"></p>
+  </div>
+</main>
+
+<section id="escrita">
+  <h2>como ele escreve, e como tu vai escrever</h2>
+  <div class="cols">
+    <div>
+      <h3>o que o davi faz</h3>
+      <ul>
+        <li>tudo minúsculo. ponto final é peso, não gramática: <em>"melhor."</em></li>
+        <li>uma ideia por slide, de 2 a 14 palavras.</li>
+        <li>confissão em 1ª pessoa que vira regra: <em>"eu fui finalizado todas as vezes que tive pavor de ser."</em> → <em>"se motive pelo acerto, não pelo medo do erro."</em></li>
+        <li>a mesma frase em dois slides, uma palavra trocada: <em>finalizado → reprovado</em>.</li>
+        <li>paradoxo curto que obriga a reler.</li>
+        <li>refrão que abre e fecha: <em>"a vida é 8 e 80"</em>.</li>
+        <li>um slide de respiro quase vazio: <em>"fez sentido?"</em></li>
+        <li>ironia riscada no fim: <em>"uma <s>overdose</s> de informação"</em>.</li>
+        <li>repertório assinado com o primeiro nome: <em>— clarice</em>.</li>
+        <li>a quebra de linha decide onde a pessoa respira: <em>"até se tornar / uma lembrança"</em>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>as 8 fórmulas, no teu mundo</h3>
+      <ol>
+        <li><b>consolo condicional</b> — "se o mês bom passa / o mês ruim também"</li>
+        <li><b>confissão → regra</b> — "eu perdi cliente toda vez que vendi com pressa."</li>
+        <li><b>troca de uma palavra</b> — "apanhei no tatame toda vez que lutei com medo." / "perdi venda toda vez que liguei com medo."</li>
+        <li><b>paradoxo</b> — "trabalhar com raiva nunca fez o mês fechar mais rápido."</li>
+        <li><b>não é x, é y</b> — "o cliente não compra post / compra confiança."</li>
+        <li><b>refrão</b> — a frase do slide 1 volta no último.</li>
+        <li><b>respiro</b> — "pegou a visão?" · "eu voltei." · "pressão."</li>
+        <li><b>ironia riscada</b> — "e não fazer uma <s>reunião</s> assembleia com o cobertor."</li>
+      </ol>
+    </div>
+    <div>
+      <h3>voz do jabez</h3>
+      <ul>
+        <li>"tu" na frase universal, sem conjugação formal: "tu voltou". não mistura com "você" no mesmo carrossel.</li>
+        <li>palavra concreta: tatame, faixa, frio de curitiba, café, notebook, boleto, proposta, culto.</li>
+        <li>fé entra como repertório: versículo curto, citado e assinado.</li>
+        <li>legenda seca, 1 a 5 palavras, bordão repetido: <code>boop do zero.</code> <code>sem atalho.</code> <code>cautelosamente construindo.</code> <code>café amargo de hoje.</code></li>
+        <li>cta só no post de negócio, e seco: <code>comenta diagnóstico.</code></li>
+        <li><b>proibido:</b> frase que serve pra qualquer um, lista de dicas, "você precisa", emoji no slide, explicar a frase, inventar fato.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:30px">o arco de todo carrossel (3 a 8 slides)</h3>
+  <div class="scroll"><table>
+    <tr><th>abre</th><th>varia</th><th>respira</th><th>vira</th><th>fecha</th></tr>
+    <tr><td>afirmação forte ou memória com foto</td><td>a mesma ideia em outro lugar da vida</td><td>slide quase vazio, 1 a 3 palavras</td><td>a regra, o paradoxo ou a ironia</td><td>refrão ou frase-síntese, maior</td></tr>
+    <tr><td>cartaz · recorte</td><td>bloco · escada · díptico</td><td>sussurro</td><td>contraste · citação · poema</td><td>grito · cartaz</td></tr>
+  </table></div>
+</section>
+
+<section id="instabilidade">
+  <h2>a instabilidade controlada</h2>
+  <p>cada slide parece diferente do anterior, mas o feed inteiro parece da mesma pessoa. metade é fixa, metade varia dentro de uma régua. o botão <b>sortear variação</b> mexe só na metade que pode mexer.</p>
+  <div class="scroll"><table>
+    <tr><th>fixo, sempre</th><th>varia, dentro da régua</th></tr>
+    <tr><td>2 famílias: instrument serif e archivo</td><td>qual das duas, por slide</td></tr>
+    <tr><td>tudo minúsculo</td><td>layout (11 opções)</td></tr>
+    <tr><td>margem de 72px em 1080</td><td>posição: topo, meio, base, espalhado</td></tr>
+    <tr><td>fundos: foto, preto, papel, creme, branco</td><td>tamanho: do sussurro ao texto que sangra</td></tr>
+    <tr><td>1 acento por slide, da paleta</td><td>alinhamento: esquerda, escada, justificado, direita</td></tr>
+    <tr><td>entrelinha apertada (0,8 a 1,0)</td><td>recuos e vãos entre palavras</td></tr>
+    <tr><td>nada de caixa, sombra, ícone, logo ou emoji no slide</td><td>tratamento da foto: cor, p&amp;b, retícula</td></tr>
+  </table></div>
+  <h3 style="margin-top:28px">regras de sequência</h3>
+  <ol>
+    <li>nunca o mesmo layout duas vezes seguidas. exceção: o último slide pode repetir o primeiro (refrão).</li>
+    <li>um carrossel usa de 3 a 5 layouts diferentes.</li>
+    <li>alterna peso: cheio → vazio → cheio. depois de cartaz ou grito vem sussurro, bloco ou poema.</li>
+    <li>alterna fundo: foto → chapado → foto. dois chapados seguidos só mudando a cor.</li>
+    <li>no máximo 1 respiro e no máximo 2 slides com cor de acento por carrossel.</li>
+  </ol>
+</section>
+
+<section id="layouts">
+  <h2>os 11 layouts</h2>
+  <div class="grid" id="cat"></div>
+</section>
+
+<section id="tokens">
+  <h2>cor e letra</h2>
+  <div class="swatches" id="sw"></div>
+  <div class="scroll" style="margin-top:28px"><table>
+    <tr><th>estilo</th><th>fonte</th><th>tamanho em 1080</th><th>entrelinha</th><th>uso</th></tr>
+    <tr><td>sussurro</td><td>archivo 400</td><td>34px</td><td>1,2</td><td>respiro, cta</td></tr>
+    <tr><td>poema</td><td>archivo 400</td><td>38px</td><td>2,2</td><td>linhas em escada</td></tr>
+    <tr><td>bloco</td><td>archivo 400 espremida</td><td>56px</td><td>0,95</td><td>parágrafo justificado</td></tr>
+    <tr><td>setup</td><td>instrument serif</td><td>48px</td><td>1,0</td><td>frase pequena do contraste</td></tr>
+    <tr><td>cartaz</td><td>instrument serif ou archivo</td><td>ajusta à largura (≈130–220px)</td><td>0,8–0,9</td><td>frase principal</td></tr>
+    <tr><td>grito</td><td>archivo 800 espremida 80%</td><td>ajusta à largura</td><td>0,86</td><td>fecho, regra</td></tr>
+  </table></div>
+  <p class="hint">archivo é espremida no desenho (escala horizontal de 84–90%) com tracking negativo, que é o que dá o ar de helvetica apertada das referências.</p>
+</section>
+
+<div id="dlg" role="dialog" aria-label="imagens para salvar">
+  <div class="row" style="justify-content:space-between;max-width:420px;margin:0 auto 14px"><b>segura em cada imagem pra salvar</b><button class="btn" id="dlgx">fechar</button></div>
+  <div id="dlgi"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const FAM={serif:'"Instrument Serif", Georgia, serif',sans:'Archivo, Helvetica, Arial, sans-serif'};
+const BG={foto:'#1c1c1c',preto:'#0a0a0a',papel:'#ecebe8',creme:'#faf7ee',branco:'#ffffff'};
+const AC={vermelho:'#e5110e',coral:'#f2564f',ferrugem:'#c4542f',amarelo:'#e9d36c',rosa:'#f4d6d2'};
+const W=1080,M=72;
+let H=1350;
+
+const LAY={
+  cartaz:{n:'cartaz',bg:'foto',font:'serif',pos:'base',h:'texto enorme sobre a foto. abrir e fechar.'},
+  escada:{n:'escada',bg:'papel',font:'serif',pos:'meio',h:'cada linha desce e anda pra direita. frase com pausa.'},
+  sussurro:{n:'sussurro',bg:'preto',font:'sans',pos:'meio',h:'frase mínima no vazio. respiro, pergunta, cta.'},
+  bloco:{n:'bloco',bg:'preto',font:'sans',pos:'meio',h:'parágrafo justificado em coluna estreita. a confissão.'},
+  contraste:{n:'contraste',bg:'papel',font:'serif',pos:'espalhar',h:'bloco 1 pequeno, bloco 2 gigante, bloco 3 pequeno em cor. virada e ironia.'},
+  recorte:{n:'recorte',bg:'preto',font:'sans',pos:'meio',h:'foto pequena no fundo chapado. bloco 1 em cima, bloco 2 atravessa a foto. memória.'},
+  poema:{n:'poema',bg:'preto',font:'sans',pos:'meio',h:'linhas pequenas descendo em escada. lista com ritmo.'},
+  citacao:{n:'citação',bg:'foto',font:'serif',pos:'meio',h:'frase justificada entre aspas. último bloco = quem disse.'},
+  diptico:{n:'díptico',bg:'foto',font:'sans',pos:'meio',h:'duas fotos lado a lado, frase no meio. dois momentos.'},
+  grito:{n:'grito',bg:'papel',font:'sans',pos:'meio',h:'grotesca pesada, espremida, colorida. o fecho.'},
+  padrao:{n:'padrão',bg:'preto',font:'serif',pos:'topo',h:'bloco 1 = título. bloco 2 = sequência separada por vírgula que enche o slide.'}
+};
+
+/* ---------- texto ---------- */
+function parse(line){
+  const out=[];let w=null,a=0,i=0,s=0,sp=0;
+  for(const ch of line){
+    if(ch==='*'){a^=1;continue}if(ch==='_'){i^=1;continue}if(ch==='~'){s^=1;continue}
+    if(ch===' '){if(w){out.push(w);w=null;sp=0}sp++;continue}
+    if(!w){w={t:'',a,i,s,gap:Math.max(0,sp-1)};sp=0}
+    w.t+=ch;
+  }
+  if(w)out.push(w);return out;
+}
+const blocks=t=>t.toLowerCase().split(/\n\s*\n/).map(b=>b.split('\n').map(parse).filter(l=>l.length)).filter(b=>b.length);
+
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function St(o){return Object.assign({fam:FAM.serif,wt:400,size:100,sq:1,tr:-0.02,ws:.26,ink:'#fff',ac:AC.vermelho},o)}
+function setF(ctx,st,w){ctx.font=`${w&&w.i?'italic ':''}${st.wt} ${st.size}px ${st.fam}`;if('letterSpacing' in ctx)ctx.letterSpacing=(st.tr*st.size)+'px'}
+function wW(ctx,st,w){setF(ctx,st,w);return ctx.measureText(w.t).width*st.sq}
+const spW=st=>st.size*st.ws*st.sq;
+function lW(ctx,st,l){let x=0;l.forEach((w,k)=>{if(k)x+=spW(st)*(1+w.gap);x+=wW(ctx,st,w)});return x}
+function fit(ctx,st,lines,maxW){const s0=st.size;st.size=100;const m=Math.max(...lines.map(l=>lW(ctx,st,l)));st.size=s0;return 100*maxW/Math.max(m,1)}
+function drawLine(ctx,st,l,x,y,just){
+  const ws=l.map(w=>wW(ctx,st,w)),gs=l.map((w,k)=>k?spW(st)*(1+w.gap):0);
+  if(just&&l.length>1){const free=just-ws.reduce((a,b)=>a+b,0),g=gs.reduce((a,b)=>a+b,0);if(free>0)for(let k=1;k<gs.length;k++)gs[k]=free*gs[k]/g}
+  l.forEach((w,k)=>{
+    x+=gs[k];
+    ctx.save();ctx.translate(x,y);ctx.scale(st.sq,1);setF(ctx,st,w);
+    ctx.fillStyle=(w.a||w.s)?st.ac:st.ink;ctx.fillText(w.t,0,0);
+    if(w.s){ctx.fillStyle=st.ac;ctx.fillRect(0,-st.size*.3,ws[k]/st.sq,Math.max(2,st.size*.05))}
+    ctx.restore();x+=ws[k];
+  });
+}
+// item = {st, lines, lh, xs[], just}
+const ih=it=>it.st.size*(.78+(it.lines.length-1)*it.lh)+it.st.size*.22;
+function place(items,pos,top=M,bot=H-M){
+  if(pos==='espalhar'&&items.length===1&&items[0].lines.length>1){const it=items[0];items=it.lines.map((l,k)=>({...it,lines:[l],xs:[it.xs[k]],just:it.just}))}
+  const hs=items.map(ih),sum=hs.reduce((a,b)=>a+b,0);
+  let gap=items[0]?items[0].st.size*.5:0;
+  let y=pos==='topo'?top:pos==='base'?bot-sum-gap*(items.length-1):(top+bot-sum-gap*(items.length-1))/2;
+  if(pos==='espalhar'&&items.length>1){gap=(bot-top-sum)/(items.length-1);y=top}
+  return items.map((it,k)=>{const r={...it,y};y+=hs[k]+(it.gapAfter??gap);return r});
+}
+function drawItems(ctx,items){for(const it of items){it.lines.forEach((l,k)=>drawLine(ctx,it.st,l,it.xs[k],it.y+it.st.size*.78+k*it.st.size*it.lh,it.justAll?it.just:(k<it.lines.length-1||it.lines.length===1?it.just:0)))}}
+function reflow(ctx,st,words,maxW){const out=[];let cur=[];for(const w of words){const t=[...cur,w];if(cur.length&&lW(ctx,st,t)>maxW){out.push(cur);cur=[w]}else cur=t}if(cur.length)out.push(cur);return out}
+
+/* ---------- foto ---------- */
+const IMG=new Map();
+function photo(ctx,s,key,x,y,w,h){
+  const img=IMG.get(s.id+key);
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  if(!img){
+    const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#161616');
+    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+    ctx.fillStyle='#8a8a8a';ctx.font='400 26px Archivo, sans-serif';if('letterSpacing' in ctx)ctx.letterSpacing='0px';ctx.textAlign='center';
+    ctx.fillText(key==='2'?'foto 2':'tua foto',x+w/2,y+h/2);ctx.textAlign='left';ctx.restore();return;
+  }
+  const r=Math.max(w/img.width,h/img.height),dw=img.width*r,dh=img.height*r;
+  ctx.drawImage(img,x-(dw-w)*s.fx,y-(dh-h)*s.fy,dw,dh);
+  if(s.trat!=='cor'){
+    const X=Math.max(0,Math.round(x)),Y=Math.max(0,Math.round(y)),ww=Math.min(W,Math.round(x+w))-X,hh=Math.min(H,Math.round(y+h))-Y;
+    const d=ctx.getImageData(X,Y,ww,hh),p=d.data;
+    for(let k=0;k<p.length;k+=4){let v=.3*p[k]+.59*p[k+1]+.11*p[k+2];v=Math.min(255,Math.max(0,(v-128)*1.15+128));p[k]=p[k+1]=p[k+2]=v}
+    if(s.trat==='pb')ctx.putImageData(d,X,Y);
+    else{ // retícula
+      const c=9;ctx.fillStyle='#efefef';ctx.fillRect(X,Y,ww,hh);ctx.fillStyle='#0a0a0a';
+      for(let yy=0;yy<hh;yy+=c)for(let xx=(yy/c%2)*c/2;xx<ww;xx+=c){
+        const q=(Math.min(hh-1,yy+c/2|0)*ww+Math.min(ww-1,xx+c/2|0))*4,dk=1-p[q]/255;
+        if(dk>.04){ctx.beginPath();ctx.arc(X+xx+c/2,Y+yy+c/2,c*.62*Math.sqrt(dk),0,7);ctx.fill()}
+      }
+    }
+  }
+  if(s.esc>0){ctx.fillStyle=`rgba(0,0,0,${s.esc})`;ctx.fillRect(x,y,w,h)}
+  ctx.restore();
+}
+
+/* ---------- layouts ---------- */
+const all=b=>b.flat();
+const R={
+  cartaz(ctx,s,b,st,r){
+    const lines=all(b),maxW=(W-2*M)*(.86+r()*.14);
+    st.size=fit(ctx,st,lines,maxW)*s.size;
+    const lh=st.fam===FAM.sans?.84+r()*.06:.8+r()*.1;
+    let items=b.map(ls=>({st,lines:ls,lh,xs:ls.map(l=>{const room=W-2*M-lW(ctx,st,l);return M+(room>0&&r()<.4?r()*room*.7:0)})}));
+    const tot=items.reduce((a,i)=>a+ih(i),0);if(tot>H-2*M){const k=(H-2*M)/tot;st.size*=k;return R.cartaz(ctx,{...s,size:s.size*k},b,St({...st,size:100}),rng(s.seed))}
+    drawItems(ctx,place(items,s.pos));
+  },
+  escada(ctx,s,b,st,r){
+    const lines=all(b);st.size=fit(ctx,st,lines,(W-2*M)*(.5+r()*.15))*s.size;
+    const mw=Math.max(...lines.map(l=>lW(ctx,st,l))),step=lines.length>1?Math.max(0,W-2*M-mw)/(lines.length-1):0;
+    let acc=0;const xs=lines.map((l,k)=>{const x=M+acc;acc+=step*(.55+r()*.9);return Math.min(x,W-M-lW(ctx,st,l))});
+    drawItems(ctx,place([{st,lines,lh:.88,xs}],s.pos));
+  },
+  sussurro(ctx,s,b,st,r){
+    st.size=34*s.size;st.tr=0;const lines=all(b),c=r()<.6;
+    const xs=lines.map(l=>c?(W-lW(ctx,st,l))/2:M+W*.12);
+    drawItems(ctx,place([{st,lines,lh:1.25,xs}],s.pos));
+  },
+  bloco(ctx,s,b,st,r){
+    st.size=56*s.size;st.sq=st.fam===FAM.sans?.88:1;st.tr=-.03;
+    const bw=W*(.42+r()*.2),words=all(b).flat(),lines=reflow(ctx,st,words,bw);
+    const x=[M,(W-bw)/2,W-M-bw][r()*3|0];
+    drawItems(ctx,place([{st,lines,lh:st.fam===FAM.sans?.95:.98,xs:lines.map(()=>x),just:bw}],s.pos));
+  },
+  contraste(ctx,s,b,st,r){
+    if(b.length===1)b=[[b[0][0]],b[0].slice(1)].filter(x=>x.length);
+    const items=b.map((ls,k)=>{
+      const t=St({...st});
+      if(k===1){t.size=fit(ctx,t,ls,(W-2*M)*(.8+r()*.2))*s.size;if(t.fam===FAM.sans){t.wt=500;t.sq=.88}}
+      else{t.size=48*Math.min(s.size,1.2);t.tr=0;if(k===2&&!ls.some(l=>l.some(w=>w.a||w.s)))t.ink=st.ac}
+      const off=k===1?0:r()*W*.14;
+      return{st:t,lines:ls,lh:k===1?.82:1.02,xs:ls.map(l=>k===2?W-M-lW(ctx,t,l)-off:M+off)};
+    });
+    if(items[1]){const hs=items.reduce((a,i)=>a+ih(i),0);if(hs>H-2*M)items[1].st.size*=Math.max(.4,(H-2*M-(hs-ih(items[1])))/ih(items[1]))}
+    drawItems(ctx,place(items,s.pos));
+  },
+  recorte(ctx,s,b,st,r){
+    const pw=W*(.42+r()*.2),ph=pw*(H>W?1.12:.82),px=(W-pw)/2+(r()-.5)*W*.22,py=H*.3+(r()-.5)*H*.12;
+    photo(ctx,s,'1',px,py,pw,ph);
+    const top=b.length>1?b[0]:null,rest=b.length>1?b.slice(1).flat():b[0];
+    st.sq=st.fam===FAM.sans?.9:1;
+    if(top){const t=St({...st});t.size=Math.min(150,fit(ctx,t,top,pw))*s.size;drawItems(ctx,[{st:t,lines:top,lh:.9,xs:top.map(l=>px+(pw-lW(ctx,t,l))/2),y:py-ih({st:t,lines:top,lh:.9})-t.size*.05}])}
+    if(top){st.size=fit(ctx,st,rest,W-2*M)*s.size;drawItems(ctx,[{st,lines:rest,lh:.9,xs:rest.map((l,k)=>k===0?Math.max(M,Math.min(W-M,px+pw+st.size*.4)-lW(ctx,st,l)):M+r()*Math.max(0,W-2*M-lW(ctx,st,l))*.3),y:py+ph-st.size*.62}])}
+    else{st.size=fit(ctx,st,rest,pw*1.05)*s.size;const x=px+pw-lW(ctx,st,rest.at(-1));drawItems(ctx,[{st,lines:rest,lh:.86,xs:rest.map(()=>Math.max(M,x)),just:Math.max(...rest.map(l=>lW(ctx,st,l))),justAll:true,y:py+ph+st.size*.15}])}
+  },
+  poema(ctx,s,b,st,r){
+    st.size=38*s.size;st.tr=0;const lines=all(b);let acc=W*.04;
+    const items=lines.map(l=>{const x=Math.min(M+acc,W-M-lW(ctx,st,l));acc+=W*(.035+r()*.05);return{st,lines:[l],lh:1,xs:[x],gapAfter:st.size*(1.1+(r()<.3?.9:0))}});
+    drawItems(ctx,place(items,s.pos));
+  },
+  citacao(ctx,s,b,st,r){
+    let q=b.length>1?b.slice(0,-1).flat():b[0],who=b.length>1?b.at(-1):null;
+    q=q.map(l=>l.map(w=>({...w})));q[0][0].t='“'+q[0][0].t;const lw=q.at(-1);lw[lw.length-1].t+='”';
+    const bw=W*(.55+r()*.15);st.size=fit(ctx,st,q,bw*.92)*s.size;
+    const x=M+r()*W*.06,items=[{st,lines:q,lh:.84,xs:q.map(()=>x),just:bw,justAll:true,gapAfter:st.size*.2}];
+    if(who){const t=St({...st,size:st.size*.72,tr:-.01});items.push({st:t,lines:who,lh:1,xs:who.map(l=>x+bw-lW(ctx,t,l)-r()*bw*.15)})}
+    drawItems(ctx,place(items,s.pos));
+  },
+  diptico(ctx,s,b,st,r){
+    const lines=all(b),bw=W*(.62+r()*.22);
+    st.sq=st.fam===FAM.sans?.86:1;st.size=fit(ctx,st,lines,bw*.86)*s.size;
+    const x=(W-bw)/2+(r()-.5)*W*.08;
+    drawItems(ctx,place([{st,lines,lh:.84,xs:lines.map(()=>x),just:bw,justAll:true}],s.pos));
+  },
+  grito(ctx,s,b,st,r){
+    const lines=all(b);st.wt=st.fam===FAM.sans?800:400;st.sq=st.fam===FAM.sans?.8:1;st.tr=-.03;
+    st.size=fit(ctx,st,lines,W-2*M)*Math.min(s.size,1.05);
+    const tot=st.size*(.78+(lines.length-1)*.86+.22);if(tot>H-2*M)st.size*=(H-2*M)/tot;
+    drawItems(ctx,place([{st,lines,lh:.86,xs:lines.map(()=>M),just:W-2*M,justAll:true}],s.pos));
+  },
+  padrao(ctx,s,b,st,r){
+    const head=b[0],seq=(b[1]||[]).flat();
+    const t=St({...st});t.size=Math.min(170,fit(ctx,t,head,W*.5))*s.size;
+    const hi={st:t,lines:head,lh:.8,xs:head.map(()=>M+r()*30)},[p]=place([hi],s.pos);drawItems(ctx,[p]);
+    st.size=92*s.size;let y=p.y+ih(p)+st.size*.9,x=-r()*80,row=0;
+    for(const w of seq){const ww=wW(ctx,st,w);if(x>W){row++;y+=st.size*.98;x=-r()*90;if(y>H+st.size)break}drawLine(ctx,st,[w],x,y);x+=ww+spW(st)}
+  }
+};
+
+function render(s,cv){
+  cv.width=W;cv.height=H;const ctx=cv.getContext('2d');ctx.textBaseline='alphabetic';
+  const L=LAY[s.lay]||LAY.cartaz,r=rng(s.seed);
+  const dark=s.bg==='foto'||s.bg==='preto'||s.lay==='diptico';
+  ctx.fillStyle=BG[s.bg]||BG.preto;ctx.fillRect(0,0,W,H);
+  if(s.lay==='diptico'){const sx=W*(.42+r()*.16);photo(ctx,s,'1',0,0,sx,H);photo(ctx,s,'2',sx,0,W-sx,H)}
+  else if(s.bg==='foto'&&s.lay!=='recorte')photo(ctx,s,'1',0,0,W,H);
+  const st=St({fam:FAM[s.font],ink:s.tinta==='acento'?AC[s.ac]:dark?'#fff':'#0b0b0b',ac:AC[s.ac]});
+  if(s.font==='sans'){st.sq=.9;st.tr=-.035}
+  const b=blocks(s.txt);if(!b.length)return;
+  R[s.lay](ctx,s,b,st,r);
+}
+
+/* ---------- estado ---------- */
+let uid=1;
+const mk=o=>{const L=LAY[o.lay];return Object.assign({id:'s'+(uid++),lay:'cartaz',txt:'',bg:L.bg,font:L.font,pos:L.pos,size:1,seed:Math.random()*1e9|0,trat:'cor',fx:.5,fy:.4,esc:.15,tinta:'auto',ac:'vermelho'},o)};
+const RECIPES={
+  'a · faixa (lifestyle)':{leg:'sem atalho.',s:[
+    {lay:'cartaz',txt:'faixa\nnão muda\n\nem um mês.',pos:'espalhar',seed:11},
+    {lay:'bloco',txt:'ninguém vê os dias que tu apanhou, foi pra casa calado e voltou na terça.',seed:5},
+    {lay:'sussurro',txt:'*eu voltei.*',ac:'amarelo',seed:3},
+    {lay:'contraste',txt:'o tatame não lembra\ndo teu talento.\n\nlembra\nse tu _voltou_.\n\nsó isso.',seed:8},
+    {lay:'cartaz',txt:'faixa não muda\nem um mês.',font:'sans',pos:'meio',seed:21}]},
+  'b · boop do zero (negócio)':{leg:'boop do zero.',s:[
+    {lay:'recorte',bg:'papel',txt:'aqui a boop\n\nera um notebook\ne uma ideia.',seed:4},
+    {lay:'cartaz',txt:'empresa\nnão nasce\npronta.',pos:'topo',seed:9},
+    {lay:'escada',bg:'creme',txt:'nasce\ninsistida.',seed:2},
+    {lay:'bloco',bg:'foto',esc:.45,txt:'o primeiro cliente não comprou meu site. comprou a certeza de que eu não ia sumir.',pos:'base',seed:14},
+    {lay:'sussurro',txt:'pegou a visão?',seed:7},
+    {lay:'grito',txt:'o cliente\nnão compra\npost. compra\nconfiança.',tinta:'acento',seed:1}]},
+  'c · dinheiro (reflexão)':{leg:'cautelosamente construindo.',s:[
+    {lay:'cartaz',txt:'dinheiro\nnão resolve\nbagunça.',seed:31},
+    {lay:'contraste',bg:'preto',txt:'ele não resolve.\n\n*amplia*.',seed:6},
+    {lay:'poema',txt:'mais cliente,\nmais boleto,\nmais gente,\nmais decisão,\na mesma cabeça.',seed:12},
+    {lay:'bloco',bg:'papel',font:'serif',txt:'arrumar a casa com pouco é o treino pra não se perder com muito.',seed:3},
+    {lay:'sussurro',txt:'fez sentido?',font:'serif',seed:10},
+    {lay:'cartaz',txt:'dinheiro não resolve\nbagunça. só amplia.',font:'sans',pos:'meio',seed:44}]},
+  'd · orientação (negócio + fé)':{leg:'orientação ficou cara.',s:[
+    {lay:'cartaz',txt:'se informação\nficou barata\n\norientação\nficou cara.',pos:'espalhar',seed:17},
+    {lay:'citacao',trat:'pb',tinta:'acento',ac:'rosa',txt:'os planos\nfracassam por\nfalta de conselho\n\nprovérbios 15:22',seed:2},
+    {lay:'contraste',txt:'tu não precisa\nde mais um vídeo.\n\nprecisa de\n*direção*.',seed:23},
+    {lay:'bloco',txt:'o dono de loja não sofre por falta de informação. sofre por não saber qual usar na segunda de manhã.',seed:8},
+    {lay:'sussurro',txt:'comenta *diagnóstico*.',ac:'amarelo',seed:4}]},
+  'e · curitiba 6h (zoeira)':{leg:'café amargo de hoje.',s:[
+    {lay:'cartaz',txt:'curitiba às 6h\né um teste\nde caráter.',font:'sans',pos:'topo',seed:5},
+    {lay:'escada',txt:'o despertador\ntocou.\neu\nnegociei.',seed:13},
+    {lay:'contraste',bg:'creme',txt:'disciplina não é\nter vontade.\n\né não abrir a\n_negociação_.\n\ne não fazer uma ~reunião~ assembleia\ncom o cobertor.',seed:9},
+    {lay:'diptico',txt:'café de dia\ntatame de noite',seed:6},
+    {lay:'sussurro',txt:'pressão.',seed:2}]},
+  'em branco':{leg:'',s:[{lay:'cartaz',txt:''}]}
+};
+let S=[],cur=0,leg='';
+function loadRecipe(k){const R0=RECIPES[k];S=R0.s.map(mk);leg=R0.leg;cur=0;sync();renderAll()}
+const KEY='jabez-carrossel-v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S.map(({id,...o})=>o),leg,H}))}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.S&&d.S.length){S=d.S.map(mk);leg=d.leg||'';H=d.H||1350;return true}}catch(e){}return false}
+
+/* ---------- ui ---------- */
+const big=$('big'),strip=$('strip');
+function seg(id,opts,key,lab){
+  const el=$(id);el.innerHTML=opts.map(o=>`<button type="button" data-v="${o}">${(lab&&lab[o])||o}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[cur][key]=b.dataset.v;sync();renderCur()};
+}
+seg('bg',Object.keys(BG),'bg');
+seg('trat',['cor','pb','reticula'],'trat',{pb:'p&b',reticula:'retícula'});
+seg('font',['serif','sans'],'font',{serif:'serif',sans:'grotesca'});
+seg('pos',['topo','meio','base','espalhar'],'pos',{espalhar:'espalhado'});
+seg('tinta',['auto','acento'],'tinta',{auto:'preto/branco',acento:'cor de acento'});
+$('ac').innerHTML=Object.entries(AC).map(([k,v])=>`<button type="button" class="sw seg" data-v="${k}" title="${k}" aria-label="${k}" style="background:${v}"></button>`).join('');
+$('ac').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[cur].ac=b.dataset.v;sync();renderCur()};
+$('fmt').innerHTML='<button type="button" data-h="1350">4:5</button><button type="button" data-h="1080">1:1</button>';
+$('fmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;H=+b.dataset.h;sync();renderAll()};
+$('lay').innerHTML=Object.entries(LAY).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('lay').onchange=e=>{const L=LAY[e.target.value];Object.assign(S[cur],{lay:e.target.value,bg:L.bg,font:L.font,pos:L.pos});sync();renderCur()};
+$('recipe').innerHTML=Object.keys(RECIPES).map(k=>`<option>${k}</option>`).join('');
+$('load').onclick=()=>loadRecipe($('recipe').value);
+$('txt').oninput=e=>{S[cur].txt=e.target.value;renderCur()};
+$('legenda').oninput=e=>{leg=e.target.value;$('cap').textContent=leg;save()};
+for(const k of['fx','fy','esc','size'])$(k).oninput=e=>{S[cur][k]=+e.target.value;renderCur()};
+$('roll').onclick=()=>{S[cur].seed=Math.random()*1e9|0;renderCur()};
+$('dup').onclick=()=>{const {id,...o0}=S[cur],c=mk(o0);const o=S[cur];for(const k of['1','2'])if(IMG.has(o.id+k))IMG.set(c.id+k,IMG.get(o.id+k));S.splice(cur+1,0,c);cur++;sync();renderAll()};
+$('del').onclick=()=>{if(S.length<2)return;S.splice(cur,1);cur=Math.min(cur,S.length-1);sync();renderAll()};
+$('add').onclick=()=>{S.splice(cur+1,0,mk({lay:'sussurro',txt:'nova frase.'}));cur++;sync();renderAll()};
+function mv(d){const j=cur+d;if(j<0||j>=S.length)return;[S[cur],S[j]]=[S[j],S[cur]];cur=j;sync();renderAll()}
+$('left').onclick=()=>mv(-1);$('right').onclick=()=>mv(1);
+function file(id,key){$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{IMG.set(S[cur].id+key,img);if(key==='1'&&S[cur].bg!=='foto'&&!['recorte','diptico'].includes(S[cur].lay))S[cur].bg='foto';e.target.value='';sync();renderCur()};img.src=url}}
+file('f1','1');file('f2','2');
+strip.onclick=e=>{const f=e.target.closest('figure');if(!f)return;cur=+f.dataset.i;sync();renderCur()};
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,select'))return;if(e.key==='ArrowRight'&&cur<S.length-1){cur++;sync();renderCur()}if(e.key==='ArrowLeft'&&cur>0){cur--;sync();renderCur()}});
+
+function sync(){
+  const s=S[cur];$('lay').value=s.lay;$('layhint').textContent=LAY[s.lay].h;
+  if(document.activeElement!==$('txt'))$('txt').value=s.txt;
+  for(const [id,k] of [['bg','bg'],['trat','trat'],['font','font'],['pos','pos'],['tinta','tinta'],['ac','ac']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===s[k]);
+  for(const b of $('fmt').children)b.setAttribute('aria-pressed',+b.dataset.h===H);
+  for(const k of['fx','fy','esc','size'])$(k).value=s[k];
+  $('legenda').value=leg;$('cap').textContent=leg;
+}
+function warn(){
+  const m=[];for(let k=1;k<S.length;k++)if(S[k].lay===S[k-1].lay&&k!==S.length-1)m.push(`slides ${k} e ${k+1} usam o mesmo layout.`);
+  const acc=S.filter(s=>s.tinta==='acento'||/[*~]/.test(s.txt)).length;if(acc>2)m.push(`${acc} slides com cor de acento. o máximo é 2.`);
+  if(S.filter(s=>s.lay==='sussurro').length>1)m.push('mais de 1 respiro no carrossel.');
+  if(S.length>8)m.push('passou de 8 slides.');
+  $('warn').textContent=m.join(' ');
+}
+function thumbs(){
+  strip.innerHTML=S.map((s,i)=>`<figure data-i="${i}" aria-current="${i===cur}"><canvas></canvas><figcaption>${i+1} · ${LAY[s.lay].n}</figcaption></figure>`).join('');
+  [...strip.querySelectorAll('canvas')].forEach((c,i)=>{const t=document.createElement('canvas');render(S[i],t);c.width=216;c.height=216*H/W;c.getContext('2d').drawImage(t,0,0,c.width,c.height)});
+}
+function renderCur(){render(S[cur],big);const f=strip.children[cur];if(f){const c=f.querySelector('canvas');c.height=216*H/W;c.getContext('2d').drawImage(big,0,0,c.width,c.height)}for(const f of strip.children)f.setAttribute('aria-current',+f.dataset.i===cur);warn();save()}
+function renderAll(){thumbs();renderCur()}
+
+/* ---------- exportar ---------- */
+let DL=null;
+(async()=>{try{if(window.claude&&claude.use)DL=await claude.use('downloads')}catch(e){}})();
+const blobOf=s=>new Promise(res=>{const c=document.createElement('canvas');render(s,c);c.toBlob(res,'image/png')});
+async function out(list){
+  if(DL){for(const i of list){try{await DL.save({filename:`slide-${String(i+1).padStart(2,'0')}.png`,data:await blobOf(S[i])})}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='rate_limited'){await new Promise(r=>setTimeout(r,1500));continue}DL=null;break}}if(DL)return}
+  if(window.top===window.self){for(const i of list){const a=document.createElement('a');a.href=URL.createObjectURL(await blobOf(S[i]));a.download=`slide-${String(i+1).padStart(2,'0')}.png`;a.click();await new Promise(r=>setTimeout(r,300))}return}
+  $('dlgi').innerHTML='';for(const i of list){const im=new Image();im.src=URL.createObjectURL(await blobOf(S[i]));im.alt='slide '+(i+1);$('dlgi').append(im)}$('dlg').classList.add('on');
+}
+$('dl1').onclick=()=>out([cur]);$('dlall').onclick=()=>out(S.map((_,i)=>i));$('dlgx').onclick=()=>$('dlg').classList.remove('on');
+
+/* ---------- catálogo e tokens ---------- */
+const CAT=[['cartaz','existe   tanta\npaz\n\nem não\nsaber.','abrir e fechar. a frase principal em cima da foto.'],['escada','quanto\nmenos .\neu sei,\nmelhor.','frase de 2 a 4 linhas com pausa entre elas.'],['sussurro','fez sentido?','o respiro. 1 por carrossel.'],['bloco','nenhuma noite é longa o suficiente pra impedir o sol de nascer.','a frase mais longa, a confissão.'],['contraste','se a preguiça te visitar de novo,\n\nignore\n\ne não abra uma ~reunião~ conversa.','virada e ironia. bloco gigante no meio.'],['recorte','dói\n\naté se tornar\numa lembrança','memória, bastidor, "aqui eu…".'],['poema','todo dia,\nalgo muda,\nalguém muda,\nalgum lugar some.','lista com ritmo de poesia.'],['citacao','todo momento\nde achar é um\nperder-se a si\npróprio\n\nclarice','bíblia, livro, mentor. assinado.'],['diptico','a vida é\n8   e   80','dois momentos lado a lado.'],['grito','sem medo de\nerrar questão,\nde parecer\nburro.','o fecho, a regra.'],['padrao','toda\nsemana\n\nseg, ter, *qua*, qui, sex, sáb, *dom*, seg, ter, qua, *qui*, sex, sáb, dom, seg, *ter*, qua, qui, sex, sáb, dom, seg, ter, qua','sequência que enche o slide e sangra.']];
+function catalog(){
+  $('cat').innerHTML=CAT.map(([k,,h])=>`<div><canvas data-k="${k}"></canvas><h3>${LAY[k].n}</h3><p>${h}</p></div>`).join('');
+  [...$('cat').querySelectorAll('canvas')].forEach((c,i)=>{const [k,t]=CAT[i];const tmp=document.createElement('canvas');const hh=H;H=1350;render(mk({lay:k,txt:t,seed:7+i,tinta:k==='grito'||k==='citacao'?'acento':'auto',ac:k==='citacao'?'rosa':k==='padrao'?'ferrugem':'vermelho',trat:k==='citacao'?'pb':'cor'}),tmp);H=hh;c.width=432;c.height=540;c.getContext('2d').drawImage(tmp,0,0,432,540)});
+}
+$('sw').innerHTML=[...Object.entries(BG).filter(([k])=>k!=='foto').map(([k,v])=>[k,v,'fundo']),...Object.entries(AC).map(([k,v])=>[k,v,'acento'])].map(([k,v,t])=>`<div><i style="background:${v}"></i><b>${k}</b><br>${t} · ${v}</div>`).join('');
+
+if(!restore()){const k=Object.keys(RECIPES)[0];S=RECIPES[k].s.map(mk);leg=RECIPES[k].leg}
+sync();renderAll();catalog();
+Promise.all(['400 40px "Instrument Serif"','italic 400 40px "Instrument Serif"','400 40px Archivo','500 40px Archivo','800 40px Archivo'].map(f=>document.fonts.load(f))).then(()=>{renderAll();catalog()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
