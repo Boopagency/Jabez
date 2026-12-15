@@ -219,7 +219,7 @@ Os textos abaixo são ponto de partida. Troca pelo que tu viveu de verdade antes
 - [ ] No máximo 2 slides com cor de acento?
 - [ ] Legenda seca, com bordão?
 - [ ] Mix da semana respeitado: 50% negócio (marketing e empreendedorismo), 35% reflexão, 15% rotina e treino? Treino entra como metáfora (voltar, repetir, disciplina), não como luta.
-- [ ] Cadência: 3 posts por semana, sempre espaçados (terça, quinta e sábado, 18h). Um deles é vídeo (sábado); os outros dois são carrossel. Nunca dois posts no mesmo dia.
+- [ ] Cadência: 3 posts por semana, sempre espaçados (terça, quinta e sábado, 18h). Um deles é vídeo (sábado); os outros dois são carrossel. Nunca dois posts no mesmo dia. Só ganha data no Boop o post que está pronto (copy e design finalizados); o resto fica sem data.
 
 ## 7. Pedido de 3 versões
 
