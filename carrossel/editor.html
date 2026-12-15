@@ -335,7 +335,7 @@ function photo(ctx,s,key,x,y,w,h){
 /* ---------- textura ---------- */
 // arquivos em texturas/. no claro multiplica (preto entra), no escuro clareia (branco entra, textura invertida).
 const TX={};
-for(const k of['pontos','espiral']){const i=new Image();i.onload=()=>{const inv=document.createElement('canvas');inv.width=i.width;inv.height=i.height;const c=inv.getContext('2d');c.filter='invert(1)';c.drawImage(i,0,0);TX[k]={i,inv};if(typeof renderAll==='function')renderAll()};i.src=`texturas/${k}.${k==='pontos'?'png':'jpg'}`}
+for(const k of['pontos','espiral','granulado']){const i=new Image();i.onload=()=>{const inv=document.createElement('canvas');inv.width=i.width;inv.height=i.height;const c=inv.getContext('2d');c.filter='invert(1)';c.drawImage(i,0,0);TX[k]={i,inv};if(typeof renderAll==='function')renderAll()};i.src=`texturas/${k}.${k==='pontos'?'png':'jpg'}`}
 function texture(ctx,s,dark){
   const t=TX[s.tx];if(!t||!(s.txo>0))return;
   const img=dark?t.inv:t.i,r=Math.max(W/img.width,H/img.height),dw=img.width*r,dh=img.height*r;
@@ -482,7 +482,7 @@ const RECIPES={
     {lay:'sussurro',bg:'preto',tx:'espiral',txo:.3,txt:'fui mesmo assim.',seed:3},
     {lay:'recorte',bg:'papel',txt:'tem dia que treinar é só\nnão ir embora antes do sino.',seed:14},
     {lay:'sussurro',bg:'preto',txt:'e no outro dia, de novo.',seed:8},
-    {lay:'bloco',bg:'papel',tx:'pontos',txo:.18,txt:'ninguém vê o treino de terça à noite. a luta é só o dia em que ele aparece.',seed:21},
+    {lay:'bloco',bg:'papel',tx:'granulado',txo:.4,txt:'ninguém vê o treino de terça à noite. a luta é só o dia em que ele aparece.',seed:21},
     {lay:'recorte',bg:'preto',trat:'pb',txt:'no fim, o treino tira\n\no ego.',seed:9},
     {lay:'sussurro',bg:'foto',txt:'e o que ele deixa, *tá aqui.*',ac:'amarelo',pos:'base',seed:8}]},
   'luta v2 · p&b':{leg:'sem atalho.',s:[
@@ -551,7 +551,7 @@ function seg(id,opts,key,lab){
 }
 seg('bg',Object.keys(BG),'bg');
 seg('trat',['cor','pb','reticula'],'trat',{pb:'p&b',reticula:'retícula'});
-seg('tx',['nenhuma','pontos','espiral'],'tx');
+seg('tx',['nenhuma','pontos','espiral','granulado'],'tx');
 seg('font',['serif','sans'],'font',{serif:'serif',sans:'grotesca'});
 seg('pos',['topo','meio','base','espalhar'],'pos',{espalhar:'espalhado'});
 seg('tinta',['auto','acento'],'tinta',{auto:'preto/branco',acento:'cor de acento'});
