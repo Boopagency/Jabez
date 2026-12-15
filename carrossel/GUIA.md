@@ -225,3 +225,4 @@ Quando o Jabez pedir um carrossel, entregar **3 versões** da mesma ideia, lado 
 - Nenhuma foto repete entre versões, se o acervo tiver o suficiente.
 - Cada versão passa sozinha pelas regras de sequência (§2) e pelo checklist (§6).
 - Entregar: a tira das 3 versões para comparar e os slides de cada uma em 1080×1350.
+- Se o Jabez pedir layouts específicos (ex.: "bastante bloco e sussurro, com recorte, poema e grito"), as 3 versões usam só esses, e a regra de 1 sussurro por carrossel cede ao pedido. Exemplo no editor: receitas `luta v1 · cor`, `luta v2 · p&b`, `luta v3 · retícula`.
