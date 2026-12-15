@@ -189,6 +189,15 @@ Os textos abaixo são ponto de partida. Troca pelo que tu viveu de verdade antes
 4. díptico, treino + café — "café de dia / luva de noite"
 5. sussurro — "pressão."
 
+**G · voltar** (negócio + treino como metáfora) — legenda: `de novo.` · no editor: `voltar v1 · cor`, `voltar v2 · p&b`, `voltar v3 · retícula`
+1. cartaz, foto da academia — "voltar / é mais difícil / que começar."
+2. contraste, papel — "começar tem empolgação. // voltar tem / _memória._ // de quem tu já foi."
+3. bloco, foto da mesa à noite — "tu lembra do cliente que fechava fácil, do post que saía em dez minutos, do fôlego no treino. a cabeça lembra. o resto esqueceu."
+4. sussurro — "e agora não sai."
+5. bloco, papel — "um mês sem prospectar é igual um mês sem treinar. o corpo esquece. o mercado também."
+6. cartaz, foto de prédios — "ninguém volta / pronto. // volta, e _fica._"
+7. grito, preto — "eu tô / voltando. / *de novo.*"
+
 **F · todo treino tira** (luta: muay thai e boxe) — legenda: `sem atalho.`
 1. cartaz, foto p&b do perfil na grade, texto no topo — "todo treino / tira alguma coisa / de mim."
 2. poema — "o fôlego, / a pressa, / o ego, / a certeza de que / eu já sabia lutar."
@@ -209,7 +218,7 @@ Os textos abaixo são ponto de partida. Troca pelo que tu viveu de verdade antes
 - [ ] Nenhum layout repetido em sequência?
 - [ ] No máximo 2 slides com cor de acento?
 - [ ] Legenda seca, com bordão?
-- [ ] Mix da semana respeitado: 40% lifestyle, 35% reflexão, 25% negócio?
+- [ ] Mix da semana respeitado: 50% negócio (marketing e empreendedorismo), 35% reflexão, 15% rotina e treino? Treino entra como metáfora (voltar, repetir, disciplina), não como luta.
 
 ## 7. Pedido de 3 versões
 
