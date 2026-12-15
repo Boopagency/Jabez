@@ -210,3 +210,18 @@ Os textos abaixo são ponto de partida. Troca pelo que tu viveu de verdade antes
 - [ ] No máximo 2 slides com cor de acento?
 - [ ] Legenda seca, com bordão?
 - [ ] Mix da semana respeitado: 40% lifestyle, 35% reflexão, 25% negócio?
+
+## 7. Pedido de 3 versões
+
+Quando o Jabez pedir um carrossel, entregar **3 versões** da mesma ideia, lado a lado:
+
+| | Fotos | Layouts | Tratamento |
+|---|---|---|---|
+| **V1 · fotográfica** | 3 a 4 fotos, a mais forte na capa | cartaz, bloco, contraste | cor |
+| **V2 · editorial** | 2 fotos, outras que não as da V1 | citação, escada, díptico, recorte | p&b |
+| **V3 · tipográfica** | 1 foto (ou nenhuma), outra ainda | grito, poema, padrão, sussurro | retícula |
+
+- Mesma mensagem e mesmo fecho; o texto se ajusta ao que cada layout pede.
+- Nenhuma foto repete entre versões, se o acervo tiver o suficiente.
+- Cada versão passa sozinha pelas regras de sequência (§2) e pelo checklist (§6).
+- Entregar: a tira das 3 versões para comparar e os slides de cada uma em 1080×1350.
