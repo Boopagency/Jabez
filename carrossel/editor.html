@@ -100,6 +100,10 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
       <div><label for="fx">enquadre ↔</label><input type="range" id="fx" min="0" max="1" step=".01"></div>
       <div><label for="fy">enquadre ↕</label><input type="range" id="fy" min="0" max="1" step=".01"></div>
     </div>
+    <div class="two">
+      <div><span class="lab">textura</span><div class="seg" id="tx"></div></div>
+      <div><label for="txo">força da textura</label><input type="range" id="txo" min="0" max=".8" step=".01"></div>
+    </div>
     <div><label for="esc">escurecer foto</label><input type="range" id="esc" min="0" max=".7" step=".01"></div>
     <div><span class="lab">fonte</span><div class="seg" id="font"></div></div>
     <div><span class="lab">posição</span><div class="seg" id="pos"></div></div>
@@ -328,6 +332,17 @@ function photo(ctx,s,key,x,y,w,h){
   ctx.restore();
 }
 
+/* ---------- textura ---------- */
+// arquivos em texturas/. no claro multiplica (preto entra), no escuro clareia (branco entra, textura invertida).
+const TX={};
+for(const k of['pontos','espiral']){const i=new Image();i.onload=()=>{const inv=document.createElement('canvas');inv.width=i.width;inv.height=i.height;const c=inv.getContext('2d');c.filter='invert(1)';c.drawImage(i,0,0);TX[k]={i,inv};if(typeof renderAll==='function')renderAll()};i.src=`texturas/${k}.${k==='pontos'?'png':'jpg'}`}
+function texture(ctx,s,dark){
+  const t=TX[s.tx];if(!t||!(s.txo>0))return;
+  const img=dark?t.inv:t.i,r=Math.max(W/img.width,H/img.height),dw=img.width*r,dh=img.height*r;
+  ctx.save();ctx.globalAlpha=s.txo;ctx.globalCompositeOperation=dark?'screen':'multiply';
+  ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);ctx.restore();
+}
+
 /* ---------- layouts ---------- */
 const all=b=>b.flat();
 const R={
@@ -418,6 +433,7 @@ function render(s,cv){
   ctx.fillStyle=BG[s.bg]||BG.preto;ctx.fillRect(0,0,W,H);
   if(s.lay==='diptico'){const sx=W*(.42+r()*.16);photo(ctx,s,'1',0,0,sx,H);photo(ctx,s,'2',sx,0,W-sx,H)}
   else if(s.bg==='foto'&&s.lay!=='recorte')photo(ctx,s,'1',0,0,W,H);
+  texture(ctx,s,dark);
   const st=St({fam:FAM[s.font],ink:s.tinta==='acento'?AC[s.ac]:dark?'#fff':'#0b0b0b',ac:AC[s.ac]});
   if(s.font==='sans'){st.sq=.9;st.tr=-.035}
   const b=blocks(s.txt);if(!b.length)return;
@@ -426,7 +442,7 @@ function render(s,cv){
 
 /* ---------- estado ---------- */
 let uid=1;
-const mk=o=>{const L=LAY[o.lay];return Object.assign({id:'s'+(uid++),lay:'cartaz',txt:'',bg:L.bg,font:L.font,pos:L.pos,size:1,seed:Math.random()*1e9|0,trat:'cor',fx:.5,fy:.4,esc:.15,tinta:'auto',ac:'vermelho'},o)};
+const mk=o=>{const L=LAY[o.lay];return Object.assign({id:'s'+(uid++),lay:'cartaz',txt:'',bg:L.bg,font:L.font,pos:L.pos,size:1,seed:Math.random()*1e9|0,trat:'cor',fx:.5,fy:.4,esc:.15,tinta:'auto',ac:'vermelho',tx:'nenhuma',txo:.2},o)};
 const RECIPES={
   'luta · todo treino tira':{leg:'sem atalho.',s:[
     {lay:'cartaz',bg:'foto',trat:'pb',esc:.25,fx:.6,fy:.1,txt:'todo treino\ntira alguma coisa\nde mim.',pos:'topo',seed:27},
@@ -445,13 +461,13 @@ const RECIPES={
     {lay:'cartaz',bg:'foto',esc:.3,fy:.5,txt:'ninguém volta\npronto.\n\nvolta, e _fica._',pos:'base',seed:9},
     {lay:'grito',bg:'preto',txt:'eu tô\nvoltando.\n*de novo.*',seed:2}]},
   'voltar v2 · p&b':{leg:'de novo.',s:[
-    {lay:'recorte',bg:'papel',trat:'pb',txt:'é mais difícil voltar\ndo que começar.',seed:6},
-    {lay:'escada',bg:'preto',txt:'eu parei de treinar.\nachei que ia afetar\nsó o meu físico.',seed:11},
+    {lay:'recorte',bg:'papel',trat:'pb',tx:'pontos',txo:.22,txt:'é mais difícil voltar\ndo que começar.',seed:6},
+    {lay:'escada',bg:'preto',tx:'pontos',txo:.1,txt:'eu parei de treinar.\nachei que ia afetar\nsó o meu físico.',seed:11},
     {lay:'diptico',bg:'foto',trat:'pb',esc:.4,txt:'mas não. quando uma área\npara, as outras sentem.',seed:5},
-    {lay:'sussurro',bg:'papel',txt:'a disciplina é uma só.',seed:3},
+    {lay:'sussurro',bg:'papel',tx:'espiral',txo:.45,txt:'a disciplina é uma só.',seed:3},
     {lay:'citacao',bg:'preto',txt:'sete vezes cai\no justo, e se\nlevanta.\n\nprovérbios 24:16',seed:8},
-    {lay:'bloco',bg:'papel',txt:'voltar não é recuperar o que eu tinha. é aceitar ser mais lento no treino, no post, na proposta, e ir mesmo assim.',seed:14},
-    {lay:'grito',bg:'papel',txt:'eu tô\nvoltando.\n*de novo.*',seed:4}]},
+    {lay:'bloco',bg:'papel',tx:'pontos',txo:.18,txt:'voltar não é recuperar o que eu tinha. é aceitar ser mais lento no treino, no post, na proposta, e ir mesmo assim.',seed:14},
+    {lay:'grito',bg:'papel',tx:'pontos',txo:.22,txt:'eu tô\nvoltando.\n*de novo.*',seed:4}]},
   'voltar v3 · retícula':{leg:'de novo.',s:[
     {lay:'grito',bg:'preto',txt:'voltar\né mais difícil\nque começar.',seed:3},
     {lay:'poema',bg:'papel',txt:'o treino,\no post da semana,\na ligação pro cliente,\no hábito que eu jurei\nque não ia largar.',seed:12},
@@ -461,12 +477,12 @@ const RECIPES={
     {lay:'sussurro',bg:'foto',trat:'reticula',esc:.55,txt:'eu tô voltando. *de novo.*',ac:'amarelo',pos:'meio',seed:8}]},
   'luta v1 · cor':{leg:'sem atalho.',s:[
     {lay:'bloco',bg:'foto',esc:.2,txt:'todo treino tira alguma coisa de mim.',pos:'topo',seed:5},
-    {lay:'poema',bg:'preto',txt:'o fôlego,\na pressa,\na certeza de que\neu já sabia lutar.',seed:12},
-    {lay:'bloco',bg:'papel',txt:'tem semana que parece que eu não saio do lugar. mesmo erro, mesma guarda caindo, a mesma volta pra casa.',seed:21},
-    {lay:'sussurro',bg:'preto',txt:'fui mesmo assim.',seed:3},
-    {lay:'recorte',bg:'papel',txt:'tem dia que treinar é só\nnão ir embora antes do sino.',seed:14},
+    {lay:'poema',bg:'preto',tx:'pontos',txo:.1,txt:'o fôlego,\na pressa,\na certeza de que\neu já sabia lutar.',seed:12},
+    {lay:'bloco',bg:'papel',tx:'pontos',txo:.18,txt:'tem semana que parece que eu não saio do lugar. mesmo erro, mesma guarda caindo, a mesma volta pra casa.',seed:21},
+    {lay:'sussurro',bg:'preto',tx:'espiral',txo:.3,txt:'fui mesmo assim.',seed:3},
+    {lay:'recorte',bg:'papel',tx:'pontos',txo:.22,txt:'tem dia que treinar é só\nnão ir embora antes do sino.',seed:14},
     {lay:'sussurro',bg:'preto',txt:'e no outro dia, de novo.',seed:8},
-    {lay:'bloco',bg:'papel',txt:'ninguém vê o treino de terça à noite. a luta é só o dia em que ele aparece.',seed:21},
+    {lay:'bloco',bg:'papel',tx:'pontos',txo:.18,txt:'ninguém vê o treino de terça à noite. a luta é só o dia em que ele aparece.',seed:21},
     {lay:'recorte',bg:'preto',trat:'pb',txt:'o que ele tira\n\no ego.',seed:9},
     {lay:'sussurro',bg:'foto',txt:'e o que ele deixa, *tá aqui.*',ac:'amarelo',pos:'base',seed:8}]},
   'luta v2 · p&b':{leg:'sem atalho.',s:[
@@ -535,6 +551,7 @@ function seg(id,opts,key,lab){
 }
 seg('bg',Object.keys(BG),'bg');
 seg('trat',['cor','pb','reticula'],'trat',{pb:'p&b',reticula:'retícula'});
+seg('tx',['nenhuma','pontos','espiral'],'tx');
 seg('font',['serif','sans'],'font',{serif:'serif',sans:'grotesca'});
 seg('pos',['topo','meio','base','espalhar'],'pos',{espalhar:'espalhado'});
 seg('tinta',['auto','acento'],'tinta',{auto:'preto/branco',acento:'cor de acento'});
@@ -548,7 +565,7 @@ $('recipe').innerHTML=Object.keys(RECIPES).map(k=>`<option>${k}</option>`).join(
 $('load').onclick=()=>loadRecipe($('recipe').value);
 $('txt').oninput=e=>{S[cur].txt=e.target.value;renderCur()};
 $('legenda').oninput=e=>{leg=e.target.value;$('cap').textContent=leg;save()};
-for(const k of['fx','fy','esc','size'])$(k).oninput=e=>{S[cur][k]=+e.target.value;renderCur()};
+for(const k of['fx','fy','esc','size','txo'])$(k).oninput=e=>{S[cur][k]=+e.target.value;renderCur()};
 $('roll').onclick=()=>{S[cur].seed=Math.random()*1e9|0;renderCur()};
 $('dup').onclick=()=>{const {id,...o0}=S[cur],c=mk(o0);const o=S[cur];for(const k of['1','2'])if(IMG.has(o.id+k))IMG.set(c.id+k,IMG.get(o.id+k));S.splice(cur+1,0,c);cur++;sync();renderAll()};
 $('del').onclick=()=>{if(S.length<2)return;S.splice(cur,1);cur=Math.min(cur,S.length-1);sync();renderAll()};
@@ -563,9 +580,9 @@ document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,sele
 function sync(){
   const s=S[cur];$('lay').value=s.lay;$('layhint').textContent=LAY[s.lay].h;
   if(document.activeElement!==$('txt'))$('txt').value=s.txt;
-  for(const [id,k] of [['bg','bg'],['trat','trat'],['font','font'],['pos','pos'],['tinta','tinta'],['ac','ac']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===s[k]);
+  for(const [id,k] of [['bg','bg'],['trat','trat'],['tx','tx'],['font','font'],['pos','pos'],['tinta','tinta'],['ac','ac']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===s[k]);
   for(const b of $('fmt').children)b.setAttribute('aria-pressed',+b.dataset.h===H);
-  for(const k of['fx','fy','esc','size'])$(k).value=s[k];
+  for(const k of['fx','fy','esc','size','txo'])$(k).value=s[k];
   $('legenda').value=leg;$('cap').textContent=leg;
 }
 function warn(){
